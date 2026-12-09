@@ -123,7 +123,7 @@ class CardProduct extends StatelessWidget {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                '${data.quantity} ${data.name} dikurangi dari Keranjang',
+                                '1 ${data.name} dikurangi dari Keranjang',
                               ),
                             ),
                           );
