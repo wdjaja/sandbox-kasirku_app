@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kasirku_app/components/components.dart';
 
 class ManagePage extends StatefulWidget {
-  const new({super.key, this.produk});
+  const new({super.key, this.data});
 
-  final String? produk;
+  final String? data;
 
   @override
   State<ManagePage> createState() => _ManagePageState();
@@ -24,9 +24,9 @@ class _ManagePageState extends State<ManagePage> {
     // TODO: implement initState
     super.initState();
 
-    if (widget.produk != null) {
+    if (widget.data != null) {
       setState(() {
-        nameController.text = widget.produk ?? '';
+        nameController.text = widget.data ?? '';
       });
     }
   }
@@ -45,23 +45,23 @@ class _ManagePageState extends State<ManagePage> {
 
   @override
   Widget build(BuildContext context) {
-    final isEdit = widget.produk != null;
+    final isEdit = widget.data != null;
     return Scaffold(
-      appBar: AppBar(title: Text(isEdit ? 'Edit Produk' : 'Tambah Produk')),
+      appBar: AppBar(title: Text(isEdit ? 'Edit data' : 'Tambah data')),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(24),
         child: Column(
           spacing: 12,
           children: [
             RegularFormInput(
-              label: 'Nama Produk',
+              label: 'Nama data',
               controller: nameController,
-              hintText: 'Masukkan Nama Produk',
+              hintText: 'Masukkan Nama data',
             ),
             RegularFormInput(
               label: 'Deskripsi',
               controller: descController,
-              hintText: 'Masukkan Deskripsi Produk',
+              hintText: 'Masukkan Deskripsi data',
               minLines: 2,
               maxLines: 4,
               maxLength: 200,

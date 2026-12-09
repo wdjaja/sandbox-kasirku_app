@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kasirku_app/colors.dart';
 import 'package:kasirku_app/components/components.dart';
 import 'package:kasirku_app/pages/login.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

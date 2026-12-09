@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kasirku_app/colors.dart';
 import 'package:kasirku_app/components/components.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -10,7 +10,7 @@ part 'sections/order_home_section.dart';
 part 'sections/stock_home_section.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

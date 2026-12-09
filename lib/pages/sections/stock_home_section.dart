@@ -19,10 +19,10 @@ class _StockHomeSection extends StatelessWidget {
             spacing: 4,
             children: [
               Expanded(child: SubtitleText(text: 'Kesehatan stok')),
-              RegularText(text: 'Kelola produk', color: AppColor.primary),
+              RegularText(text: 'Kelola data', color: AppColor.primary),
             ],
           ),
-          RegularText(text: 'Pantau ketersediaan dari 654 produk', size: 12),
+          RegularText(text: 'Pantau ketersediaan dari 654 data', size: 12),
           Row(
             spacing: 12,
             children: [

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RegularFormInput extends StatelessWidget {
-  const RegularFormInput({
+  const new({
     super.key,
     required this.controller,
     this.hintText,

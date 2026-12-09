@@ -1,23 +1,27 @@
-import 'package:flutter/material.dart';
-
+import 'package:kasirku_app/providers/cart_provider.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kasirku_app/pages/login.dart';
 import 'package:kasirku_app/themes.dart';
+import 'package:provider/provider.dart';
 
 void main() {
   runApp(const MainApp());
 }
 
 class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
+    return ChangeNotifierProvider(
+      create: (context) => CartProvider(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
 
-      theme: AppThemes.light,
+        theme: AppThemes.light(),
 
-      home: LoginPage(),
+        home: LoginPage(),
+      ),
     );
   }
 }

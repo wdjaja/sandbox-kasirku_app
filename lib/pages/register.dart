@@ -1,11 +1,11 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kasirku_app/colors.dart';
 import 'package:kasirku_app/components/components.dart';
 import 'package:kasirku_app/pages/main.dart';
 
 class RegisterPage extends StatefulWidget {
-  const RegisterPage({super.key});
+  const new({super.key});
 
   @override
   State<RegisterPage> createState() => _RegisterPageState();

@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kasirku_app/colors.dart';
 
 class AppThemes {
-  static ThemeData get light {
+  static ThemeData light() {
     return ThemeData(
       fontFamily: 'Poppins',
       primaryColor: AppColor.primary,
@@ -94,6 +94,10 @@ class AppThemes {
         selectedItemColor: AppColor.primary,
         unselectedItemColor: AppColor.darkGround,
         type: BottomNavigationBarType.fixed,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        insetPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 70),
       ),
     );
   }

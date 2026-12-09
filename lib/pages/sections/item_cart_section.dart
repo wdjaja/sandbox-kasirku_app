@@ -24,7 +24,7 @@ class _ItemCartSection extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10),
                 child: Image.network(
-                  'https://ui-avatars.com/api/?name=Kopi+Espresso&background=567B6E&color=fff',
+                  'https://ui-avatars.com/api/?name=Kopi+Espresso&background=3d2923&color=fff',
                   fit: BoxFit.cover,
                 ),
               ),

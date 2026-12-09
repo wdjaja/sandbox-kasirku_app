@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kasirku_app/colors.dart';
 import 'package:kasirku_app/components/components.dart';
 import 'package:kasirku_app/extension/string_extention.dart';
@@ -83,7 +83,7 @@ class _HistoryPageState extends State<HistoryPage> {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         spacing: 4,
                         children: [
-                          _buildStatus(color: AppColor.granted),
+                          _buildStatus(color: AppColor.primary),
                           SubtitleText(text: 'Rp 80.000'),
                         ],
                       ),

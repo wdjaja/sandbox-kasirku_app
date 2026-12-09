@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kasirku_app/colors.dart';
 import 'package:kasirku_app/pages/main.dart';
 import 'package:kasirku_app/pages/register.dart';
 import 'package:kasirku_app/components/components.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  const new({super.key});
 
   @override
   State<LoginPage> createState() => _LoginPageState();

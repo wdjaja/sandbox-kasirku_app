@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kasirku_app/colors.dart';
 import 'package:kasirku_app/components/components.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -45,15 +45,17 @@ class CartPage extends StatelessWidget {
             Divider(),
             _ItemCartSection(),
             Divider(),
+            _ItemCartSection(),
+            Divider(),
             SubtitleText(text: 'Detail Transaksi'),
             Divider(),
             Column(
               spacing: 8,
               children: [
-                _buildTile(title: 'Jumlah pesanan', value: '4'),
-                _buildTile(title: 'Subtotal', value: 'Rp80.000'),
-                _buildTile(title: 'Pajak', value: 'Rp 0'),
-                _buildTile(title: 'Diskon', value: 'Rp 0'),
+                _buildTitle(title: 'Jumlah pesanan', value: '4'),
+                _buildTitle(title: 'Subtotal', value: 'Rp80.000'),
+                _buildTitle(title: 'Pajak', value: 'Rp 0'),
+                _buildTitle(title: 'Diskon', value: 'Rp 0'),
               ],
             ),
             Divider(),
@@ -112,7 +114,7 @@ class CartPage extends StatelessWidget {
     );
   }
 
-  Widget _buildTile({required String title, required String value}) {
+  Widget _buildTitle({required String title, required String value}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       spacing: 12,

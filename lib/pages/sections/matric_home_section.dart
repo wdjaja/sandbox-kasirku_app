@@ -48,7 +48,7 @@ class _MatricHomeSection extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 4,
                   children: [
-                    _buildLabel('Produk'),
+                    _buildLabel('data'),
                     SubtitleText(text: '654'),
                   ],
                 ),

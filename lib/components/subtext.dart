@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kasirku_app/extension/theme_extention.dart';
 
 class SubtitleText extends StatelessWidget {
-  const SubtitleText({
+  const new({
     super.key,
     required this.text,
     this.color,

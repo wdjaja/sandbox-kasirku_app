@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kasirku_app/pages/catalog.dart';
 import 'package:kasirku_app/pages/history.dart';
 import 'package:kasirku_app/pages/home.dart';
@@ -6,7 +6,7 @@ import 'package:kasirku_app/pages/profile.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class MainPage extends StatefulWidget {
-  const MainPage({super.key});
+  const new({super.key});
 
   @override
   State<MainPage> createState() => _MainPageState();
