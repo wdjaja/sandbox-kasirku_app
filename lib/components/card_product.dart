@@ -119,14 +119,7 @@ class CardProduct extends StatelessWidget {
                           ),
                         ),
                         onPressed: () {
-                          context.read<CartProvider>().removeFromCart(data);
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                '1 ${data.name} dikurangi dari Keranjang',
-                              ),
-                            ),
-                          );
+                          context.read<CartProvider>().removeFromCart(data.id);
                         },
                         child: Icon(LucideIcons.minus),
                       ),
@@ -142,13 +135,8 @@ class CardProduct extends StatelessWidget {
                           ),
                         ),
                         onPressed: () {
-                          context.read<CartProvider>().addToCart(data);
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                '${data.quantity} ${data.name} ditambahkan kedalam Keranjang',
-                              ),
-                            ),
+                          context.read<CartProvider>().incrementProduct(
+                            data.id,
                           );
                         },
                         child: Icon(LucideIcons.plus),
@@ -160,14 +148,7 @@ class CardProduct extends StatelessWidget {
                   height: 32,
                   child: ElevatedButton(
                     onPressed: () {
-                      context.read<CartProvider>().addToCart(data);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            '${data.quantity} ${data.name} ditambahkan kedalam Keranjang',
-                          ),
-                        ),
-                      );
+                      context.read<CartProvider>().addToCart(data.toCart());
                     },
                     style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.zero,

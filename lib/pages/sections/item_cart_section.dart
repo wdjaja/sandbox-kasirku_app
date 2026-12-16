@@ -5,56 +5,70 @@ class _ItemCartSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      shrinkWrap: true,
-      physics: NeverScrollableScrollPhysics(),
-      itemBuilder: (context, index) {
-        return Row(
-          spacing: 12,
-          children: [
-            Container(
-              width: 45,
-              height: 45,
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: AppColor.medGround.withValues(alpha: .3),
+    final idr = NumberFormat.currency(
+      locale: 'id_ID',
+      symbol: 'Rp ',
+      decimalDigits: 0,
+    );
+
+    return Consumer<CartProvider>(
+      builder: (context, cart, build) {
+        return ListView.separated(
+          shrinkWrap: true,
+          physics: NeverScrollableScrollPhysics(),
+          itemBuilder: (context, index) {
+            final product = cart.item[index];
+            return Row(
+              spacing: 12,
+              children: [
+                Container(
+                  width: 45,
+                  height: 45,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: AppColor.medGround.withValues(alpha: .3),
+                    ),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: Image.network(product.image, fit: BoxFit.cover),
+                  ),
                 ),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: Image.network(
-                  'https://ui-avatars.com/api/?name=Kopi+Espresso&background=3d2923&color=fff',
-                  fit: BoxFit.cover,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 2,
+                    children: [
+                      RegularText.semiBold(product.name),
+                      RegularText(
+                        text: (idr.format(product.price * product.quantity)),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 2,
-                children: [
-                  RegularText.semiBold('Kopi Espresso'),
-                  RegularText(text: '20.000 / pcs'),
-                ],
-              ),
-            ),
-            InkWell(
-              onTap: () {},
-              child: Icon(LucideIcons.squareMinus, color: AppColor.codeRed),
-            ),
-            RegularText.semiBold('4'),
-            InkWell(
-              onTap: () {},
-              child: Icon(LucideIcons.squarePlus, color: AppColor.primary),
-            ),
-          ],
+                InkWell(
+                  onTap: () {
+                    cart.removeFromCart(product.id);
+                  },
+                  child: Icon(LucideIcons.squareMinus, color: AppColor.codeRed),
+                ),
+                RegularText.semiBold('${product.quantity}'),
+                InkWell(
+                  onTap: () {
+                    cart.incrementProduct(product.id);
+                  },
+                  child: Icon(LucideIcons.squarePlus, color: AppColor.primary),
+                ),
+              ],
+            );
+          },
+          separatorBuilder: (context, index) {
+            return SizedBox(height: 12);
+          },
+          itemCount: cart.item.length,
         );
       },
-      separatorBuilder: (context, index) {
-        return SizedBox(height: 12);
-      },
-      itemCount: 1,
     );
   }
 }

@@ -1,37 +1,47 @@
-import 'package:kasirku_app/models/product_model.dart';
+import 'package:kasirku_app/models/cartitem_model.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CartProvider with ChangeNotifier {
-  final List<ProductModel> _items = [];
+  final List<CartItemModel> _items = [];
+  final int _tax = 11;
+  int get tax => _tax;
 
-  List<ProductModel> get item => _items;
+  List<CartItemModel> get item => _items;
 
-  void addToCart(ProductModel item) {
+  void addToCart(CartItemModel item) {
     final existingProduct = product(item.id);
 
     if (existingProduct != null) {
-      item.quantity++;
+      item.copyWith(item.quantity + 1);
     } else {
-      item.quantity = 1;
       _items.add(item);
     }
 
     notifyListeners();
   }
 
-  void removeFromCart(ProductModel item) {
-    final existingProduct = product(item.id);
+  void incrementProduct(String id) {
+    final index = _items.indexWhere((item) => item.id == id);
 
-    if (existingProduct != null && item.quantity > 1) {
-      item.quantity--;
+    if (index >= 0) {
+      _items[index].quantity++;
+    }
+    notifyListeners();
+  }
+
+  void removeFromCart(String id) {
+    final existingProduct = product(id);
+
+    if (existingProduct != null && existingProduct.quantity > 1) {
+      existingProduct.quantity--;
     } else {
-      _items.remove(item);
+      _items.remove(existingProduct);
     }
 
     notifyListeners();
   }
 
-  ProductModel? product(String id) {
+  CartItemModel? product(String id) {
     return _items.where((item) => item.id == id).firstOrNull;
   }
 
@@ -45,12 +55,30 @@ class CartProvider with ChangeNotifier {
     }
   }
 
-  double get totalPrice {
+  double get subPrice {
     double total = 0;
 
     for (var item in _items) {
-      total = total + (item.price * item.quantity);
+      total = total + item.total;
     }
     return total;
+  }
+
+  double get totalQuantity {
+    double total = 0;
+
+    for (var item in _items) {
+      total = total + item.quantity;
+    }
+    return total;
+  }
+
+  double get pajak {
+    return subPrice * _tax / 100;
+  }
+
+  double get totalPrice {
+    final discount = 0;
+    return subPrice + pajak - discount;
   }
 }

@@ -33,11 +33,17 @@ class _BottomSheetDiscountSectionState
               SubtitleText(text: 'Tentukan Nilai Diskon'),
               RegularFormInput(
                 controller: discountController,
-                hintText: '15',
+                hintText: 'Persentase',
+                maxLength: 2,
                 icon: Icon(LucideIcons.badgePercent),
                 keyboardType: TextInputType.numberWithOptions(decimal: true),
               ),
-              ElevatedButton(onPressed: () {}, child: Text('Terapkan')),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: Text('Terapkan'),
+              ),
             ],
           ),
         ),

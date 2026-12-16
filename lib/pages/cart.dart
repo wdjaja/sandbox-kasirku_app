@@ -1,7 +1,11 @@
+import 'package:kasirku_app/extension/currency_extention.dart';
+import 'package:kasirku_app/providers/cart_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:kasirku_app/colors.dart';
+import 'package:intl/intl.dart';
 import 'package:kasirku_app/components/components.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:provider/provider.dart';
 
 part 'sections/bottom_sheet_discount_section.dart';
 part 'sections/bottom_sheet_payment_section.dart';
@@ -12,6 +16,7 @@ class CartPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cart = context.watch<CartProvider>();
     return Scaffold(
       appBar: AppBar(title: Text('Keranjang')),
       body: SingleChildScrollView(
@@ -45,17 +50,18 @@ class CartPage extends StatelessWidget {
             Divider(),
             _ItemCartSection(),
             Divider(),
-            _ItemCartSection(),
-            Divider(),
             SubtitleText(text: 'Detail Transaksi'),
             Divider(),
             Column(
               spacing: 8,
               children: [
-                _buildTitle(title: 'Jumlah pesanan', value: '4'),
-                _buildTitle(title: 'Subtotal', value: 'Rp80.000'),
-                _buildTitle(title: 'Pajak', value: 'Rp 0'),
-                _buildTitle(title: 'Diskon', value: 'Rp 0'),
+                _buildTitle(
+                  title: 'Jumlah pesanan',
+                  value: '${cart.totalQuantity}',
+                ),
+                _buildTitle(title: 'Subtotal', value: cart.subPrice.currency),
+                _buildTitle(title: 'Pajak', value: cart.pajak.currency),
+                _buildTitle(title: 'Diskon', value: '0'),
               ],
             ),
             Divider(),
@@ -64,7 +70,7 @@ class CartPage extends StatelessWidget {
               spacing: 12,
               children: [
                 RegularText.semiBold('Estimasi Tagihan'),
-                RegularText.semiBold('Rp 80.000'),
+                RegularText.semiBold(cart.totalPrice.currency),
               ],
             ),
           ],
