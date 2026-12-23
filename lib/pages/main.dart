@@ -1,9 +1,11 @@
+import 'package:kasirku_app/helper/database_helper.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:kasirku_app/pages/catalog.dart';
 import 'package:kasirku_app/pages/history.dart';
 import 'package:kasirku_app/pages/home.dart';
 import 'package:kasirku_app/pages/profile.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:sqflite/sqflite.dart';
 
 class MainPage extends StatefulWidget {
   const new({super.key});
@@ -14,6 +16,20 @@ class MainPage extends StatefulWidget {
 
 class _MainPageState extends State<MainPage> {
   int currentIndex = 0;
+
+  @override
+  initState() {
+    // TODO: implement initState
+    super.initState();
+
+    _getProducts();
+  }
+
+  Future<void> _getProducts() async {
+    final data = await DatabaseHelper.instance.getProducts();
+
+    print(data);
+  }
 
   Widget get pages {
     switch (currentIndex) {

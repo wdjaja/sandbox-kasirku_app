@@ -1,11 +1,25 @@
+import 'package:flutter/foundation.dart';
 import 'package:kasirku_app/providers/cart_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:kasirku_app/pages/login.dart';
 import 'package:kasirku_app/themes.dart';
 import 'package:provider/provider.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 
 void main() {
-  runApp(const MainApp());
+  WidgetsFlutterBinding.ensureInitialized();
+
+  if (kIsWeb) {
+    databaseFactory = databaseFactoryFfiWeb;
+  }
+
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => CartProvider(),
+      child: const MainApp(),
+    ),
+  );
 }
 
 class MainApp extends StatelessWidget {
@@ -13,15 +27,12 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => CartProvider(),
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
 
-        theme: AppThemes.light(),
+      theme: AppThemes.light(),
 
-        home: LoginPage(),
-      ),
+      home: LoginPage(),
     );
   }
 }
